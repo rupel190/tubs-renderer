@@ -229,4 +229,4 @@ text I already type, and let me hear it."
 
 ## License
 
-[MIT](LICENSE) © Rupel Rupelsson
+[MIT](LICENSE) © Rupel

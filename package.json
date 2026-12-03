@@ -1,6 +1,6 @@
 {
 	"name": "tubs-renderer",
-	"version": "0.2.1",
+	"version": "0.2.2",
 	"description": "Render TUBS rhythm grids from tubs code blocks in Obsidian, with click-to-play Tone.js audio.",
 	"main": "main.js",
 	"exports": {
@@ -18,7 +18,7 @@
 		"notation",
 		"drums"
 	],
-	"author": "Rupel Rupelsson",
+	"author": "Rupel",
 	"license": "MIT",
 	"devDependencies": {
 		"@tsconfig/svelte": "^5.0.4",

@@ -1,10 +1,10 @@
 {
 	"id": "tubs-renderer",
 	"name": "TUBS Renderer",
-	"version": "0.2.1",
+	"version": "0.2.2",
 	"minAppVersion": "0.10.2",
 	"description": "Render TUBS (Time Unit Box System) rhythm grids from tubs code blocks, with click-to-play synthesized audio.",
-	"author": "Rupel Rupelsson",
+	"author": "Rupel",
 	"authorUrl": "https://rupel.xyz",
 	"isDesktopOnly": false
 }
