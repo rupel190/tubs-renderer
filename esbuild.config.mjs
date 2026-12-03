@@ -28,6 +28,20 @@ const context = await esbuild.context({
 	// elements): esbuild bundles them with src/styles.css into main.css, which the plugin below
 	// renames to the styles.css Obsidian loads. Svelte's scoped class names still apply.
 	plugins: [
+		// standardized-audio-context, which Tone bundles, polyfills AudioWorklet for browsers
+		// that lack one by evaluating the worklet's code through an injected <script>. Obsidian's
+		// Chromium has a native AudioWorklet, so that path never runs here, and Obsidian's review
+		// rejects any plugin that can create a script element. The stub rejects the way the
+		// library itself does when it has no window to inject into.
+		{
+			name: "no-script-injection",
+			setup(build) {
+				build.onLoad({ filter: /standardized-audio-context[\\/].*[\\/]factories[\\/]evaluate-source\.js$/ }, () => ({
+					contents: "export const createEvaluateSource = () => () => Promise.reject(new SyntaxError());",
+					loader: "js",
+				}));
+			},
+		},
 		esbuildSvelte({
 			compilerOptions: { css: "external" },
 			preprocess: sveltePreprocess(),
