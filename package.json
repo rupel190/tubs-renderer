@@ -35,6 +35,7 @@
 		"tone": "14.8.49"
 	},
 	"overrides": {
-		"devalue": "^5.9.1"
+		"devalue": "^5.9.1",
+		"moment": "^2.31.0"
 	}
 }
