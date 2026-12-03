@@ -1,7 +1,7 @@
 /*
  * TUBS Renderer — plugin-wide styles.
- * Most styling is component-scoped and injected from the Svelte components
- * (esbuild `css: 'injected'`). This file only holds a couple of block-level bits.
+ * Most styling is component-scoped in the Svelte components; the build merges their CSS
+ * and this file into ./styles.css. This file only holds a couple of block-level bits.
  */
 
 /* The code-block container Obsidian hands us. Keep the rendered grid feeling like

@@ -25,10 +25,10 @@ function stepSubdivision(div: number): string {
 }
 
 // Global transport means only one block sounds at a time (spec). Track who owns it.
-let activePlayback: TubsPlayback | null = null;
+const transport: { owner: TubsPlayback | null } = { owner: null };
 
 export function stopActivePlayback(): void {
-	activePlayback?.stop();
+	transport.owner?.stop();
 }
 
 export class TubsPlayback {
@@ -54,7 +54,7 @@ export class TubsPlayback {
 	private buildRowEvents(ri: number): Array<StepEvent | null> {
 		const row = this.model.rows[ri];
 		const voice = this.rowVoices[ri];
-		const events: Array<StepEvent | null> = new Array(row.cells.length).fill(null);
+		const events = Array.from({ length: row.cells.length }, (): StepEvent | null => null);
 		for (let i = 0; i < row.cells.length; i++) {
 			const cell = row.cells[i];
 			let velocity: number;
@@ -98,8 +98,8 @@ export class TubsPlayback {
 
 	async start(): Promise<void> {
 		if (this.disposed) return;
-		if (activePlayback && activePlayback !== this) activePlayback.stop();
-		activePlayback = this;
+		if (transport.owner && transport.owner !== this) transport.owner.stop();
+		transport.owner = this;
 
 		await Tone.start(); // resume AudioContext (must be inside a user gesture)
 		Tone.Transport.bpm.value = this.bpm;
@@ -144,9 +144,9 @@ export class TubsPlayback {
 			this.seq.dispose();
 			this.seq = null;
 		}
-		if (activePlayback === this) {
+		if (transport.owner === this) {
 			Tone.Transport.stop();
-			activePlayback = null;
+			transport.owner = null;
 		}
 		for (const { synth } of this.synths) {
 			try {
@@ -162,7 +162,7 @@ export class TubsPlayback {
 
 	setBpm(bpm: number): void {
 		this.bpm = bpm;
-		if (activePlayback === this) Tone.Transport.bpm.value = bpm;
+		if (transport.owner === this) Tone.Transport.bpm.value = bpm;
 	}
 
 	dispose(): void {

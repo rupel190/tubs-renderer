@@ -4,6 +4,8 @@ node_modules
 # build output — ship via GitHub releases, not the repo
 main.js
 *.map
+# merged from src/styles.css and the Svelte components' <style> blocks
+/styles.css
 
 # obsidian
 data.json

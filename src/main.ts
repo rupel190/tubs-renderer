@@ -7,6 +7,7 @@ import { TubsSettingTab } from "./settings";
 import { DEFAULT_SETTINGS, type TubsSettings } from "./tubs/settings";
 import TubsBlock from "./svelte/TubsBlock.svelte";
 import TubsErrorView from "./svelte/TubsError.svelte";
+import "./styles.css";
 
 export default class TubsPlugin extends Plugin {
 	settings!: TubsSettings;
@@ -46,7 +47,8 @@ export default class TubsPlugin extends Plugin {
 	}
 
 	async loadSettings(): Promise<void> {
-		this.settings = Object.assign({}, DEFAULT_SETTINGS, await this.loadData());
+		const saved = (await this.loadData()) as Partial<TubsSettings> | null;
+		this.settings = { ...DEFAULT_SETTINGS, ...saved };
 	}
 
 	async saveSettings(): Promise<void> {

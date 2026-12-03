@@ -1,6 +1,7 @@
 import esbuild from "esbuild";
 import process from "process";
-import builtins from "builtin-modules";
+import { builtinModules } from "node:module";
+import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import esbuildSvelte from "esbuild-svelte";
 import { sveltePreprocess } from "svelte-preprocess";
 
@@ -22,13 +23,30 @@ const context = await esbuild.context({
 	// Prefer Tone's ESM build (main/module) over its UMD `browser` entry, which
 	// esbuild would otherwise pick and see as having "no exports".
 	mainFields: ["module", "main"],
-	// Svelte 5 components compiled by esbuild-svelte; component <style> blocks are
-	// injected into the JS bundle (no separate emitted CSS file for them).
+	// Svelte 5 components compiled by esbuild-svelte. Their <style> blocks are emitted as CSS,
+	// not injected as <style> tags at runtime (Obsidian's review forbids plugins adding <style>
+	// elements): esbuild bundles them with src/styles.css into main.css, which the plugin below
+	// renames to the styles.css Obsidian loads. Svelte's scoped class names still apply.
 	plugins: [
 		esbuildSvelte({
-			compilerOptions: { css: "injected" },
+			compilerOptions: { css: "external" },
 			preprocess: sveltePreprocess(),
 		}),
+		{
+			name: "styles.css",
+			setup(build) {
+				build.onEnd(() => {
+					if (!existsSync("main.css")) return;
+					// esbuild heads each component's CSS with its absolute fake-css path; keep the name.
+					const css = readFileSync("main.css", "utf8").replace(
+						/\/\* fakecss:.*\/(src\/svelte\/\w+)\.esbuild-svelte-fake-css \*\//g,
+						"/* $1.svelte */",
+					);
+					writeFileSync("styles.css", css);
+					rmSync("main.css");
+				});
+			},
+		},
 	],
 	// `tone` is intentionally NOT external — it is bundled into main.js so the
 	// plugin works offline. Everything Obsidian provides at runtime stays external.
@@ -46,7 +64,7 @@ const context = await esbuild.context({
 		"@lezer/common",
 		"@lezer/highlight",
 		"@lezer/lr",
-		...builtins],
+		...builtinModules],
 	format: "cjs",
 	target: "es2018",
 	logLevel: "info",
