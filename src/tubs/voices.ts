@@ -1,4 +1,5 @@
 import * as Tone from "tone";
+import type { Frequency, Time } from "tone/build/esm/core/type/Units";
 import { FALLBACK_PALETTE, PALETTE, resolveVoiceKey } from "./palette";
 
 export interface TriggerOpts {
@@ -8,8 +9,18 @@ export interface TriggerOpts {
 	open?: boolean; // open hi-hat → longer ring
 }
 
-// A synth exposes at least these. Kept loose because each Tone synth differs.
-type Synth = { triggerAttackRelease: (...args: any[]) => unknown; dispose: () => void };
+// A synth exposes at least these. Each Tone synth's triggerAttackRelease starts differently
+// (pitched ones take a note, noise ones go straight to the duration), so this is the widest
+// call any voice below makes. Method syntax keeps every Tone synth assignable to it.
+interface Synth {
+	triggerAttackRelease(
+		noteOrDuration: Frequency | Time,
+		durationOrTime?: Time,
+		time?: Time,
+		velocity?: number,
+	): unknown;
+	dispose(): void;
+}
 
 export interface Voice {
 	color: string;
