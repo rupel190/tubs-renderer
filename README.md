@@ -43,10 +43,11 @@ Press **▶** on a block to hear it loop; press again to stop. Only one block pl
 
 ## Installation
 
-> Not yet in the community plugin store. For now, install manually.
+**In Obsidian:** *Settings → Community plugins → Browse*, search for **TUBS Renderer**, then
+*Install* and *Enable*.
 
 **Manual:** download `main.js`, `manifest.json`, and `styles.css` from a
-[release](../../releases), drop them into
+[release](https://github.com/rupel190/tubs-renderer/releases), drop them into
 `<vault>/.obsidian/plugins/tubs-renderer/`, and enable **TUBS Renderer** in
 *Settings → Community plugins*.
 
@@ -181,7 +182,7 @@ Built with [bun](https://bun.sh), TypeScript, Svelte 5, esbuild, and Tone.js.
 
 ```sh
 bun install
-bun run dev      # watch + rebuild into main.js
+bun run dev      # watch + rebuild into main.js and styles.css
 bun run build    # type-check + production bundle
 ```
 
@@ -194,6 +195,8 @@ Layout:
 ```
 src/
   main.ts            code-block processor → mounts the Svelte UI
+  styles.css         block-level styles; the build merges them with the components' CSS
+                     into ./styles.css
   settings.ts        settings tab (the only other file that imports obsidian)
   web.ts             entry for use outside Obsidian (package export "tubs-renderer/web")
   tubs/
