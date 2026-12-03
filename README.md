@@ -44,7 +44,8 @@ Press **▶** on a block to hear it loop; press again to stop. Only one block pl
 ## Installation
 
 **In Obsidian:** *Settings → Community plugins → Browse*, search for **TUBS Renderer**, then
-*Install* and *Enable*.
+*Install* and *Enable*. Needs Obsidian 1.13 or newer. Directory listing:
+[community.obsidian.md/plugins/tubs-renderer](https://community.obsidian.md/plugins/tubs-renderer).
 
 **Manual:** download `main.js`, `manifest.json`, and `styles.css` from a
 [release](https://github.com/rupel190/tubs-renderer/releases), drop them into
